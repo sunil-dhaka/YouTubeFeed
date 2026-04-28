@@ -59,8 +59,5 @@ fun YouTubeWebPlayer(videoId: String, modifier: Modifier = Modifier) {
                 loadUrl("https://appassets.androidplatform.net/assets/player.html")
             }
         },
-        update = { webView ->
-            webView.evaluateJavascript("loadVideo('$videoId');", null)
-        },
     )
 }
