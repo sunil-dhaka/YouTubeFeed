@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="180">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="180" rx="12" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="4" height="180" rx="2" fill="#4CD9DF" opacity="0.85"/>
+
+  <!-- Stacked Frames icon -->
+  <g transform="translate(60, 50)">
+    <rect x="14" y="40" width="92" height="42" rx="8" fill="#4A6364" opacity="0.6"/>
+    <rect x="22" y="28" width="92" height="42" rx="8" fill="#00838A" opacity="0.85"/>
+    <rect x="30" y="16" width="92" height="42" rx="8" fill="#00696D"/>
+    <polygon points="98,28 98,46 116,37" fill="#FAFDFC"/>
+  </g>
+
+  <text x="220" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="36" font-weight="600" fill="#e6edf3" letter-spacing="2">YouTubeFeed</text>
+
+  <text x="220" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="14" fill="#8b949e" letter-spacing="0.5">Modern RSS reader for YouTube channels</text>
+
+  <line x1="220" y1="122" x2="700" y2="122" stroke="#21262d" stroke-width="1"/>
+
+  <text x="220" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="11" fill="#6e7681">Embedded playback. Background sync. Watch later. No red.</text>
+</svg>

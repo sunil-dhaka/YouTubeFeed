@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.youtubefeed.app-mergeDebugResources-65:/values-h480dp-land-v13/values-h480dp-land-v13.xml",
+            "outputFile": "com.example.youtubefeed.app-mergeDebugResources-82:/values-h480dp-land-v13/values-h480dp-land-v13.xml",
             "map": [
                 {
-                    "source": "/Users/sunil/.gradle/caches/8.13/transforms/412089659708219c2eeae7841d9d8e63/transformed/material-1.13.0/res/values-h480dp-land-v13/values-h480dp-land-v13.xml",
+                    "source": "/Users/sunil/.gradle/caches/8.13/transforms/f9b4143d191f863468a2da67038195ef/transformed/material-1.13.0/res/values-h480dp-land-v13/values-h480dp-land-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10",
                         "startColumns": "4,4,4,4,4,4,4,4,4",

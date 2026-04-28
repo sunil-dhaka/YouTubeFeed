@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.youtubefeed.app-mergeDebugResources-65:/values-v28/values-v28.xml",
+            "outputFile": "com.example.youtubefeed.app-mergeDebugResources-82:/values-v28/values-v28.xml",
             "map": [
                 {
-                    "source": "/Users/sunil/.gradle/caches/8.13/transforms/412089659708219c2eeae7841d9d8e63/transformed/material-1.13.0/res/values-v28/values-v28.xml",
+                    "source": "/Users/sunil/.gradle/caches/8.13/transforms/f9b4143d191f863468a2da67038195ef/transformed/material-1.13.0/res/values-v28/values-v28.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "/Users/sunil/.gradle/caches/8.13/transforms/451eb5d497395f62f866ebd671327846/transformed/appcompat-1.7.1/res/values-v28/values-v28.xml",
+                    "source": "/Users/sunil/.gradle/caches/8.13/transforms/4eff9c33445ca5719f4326426dcbacff/transformed/appcompat-1.7.1/res/values-v28/values-v28.xml",
                     "from": {
                         "startLines": "2,3,4,8",
                         "startColumns": "4,4,4,4",
