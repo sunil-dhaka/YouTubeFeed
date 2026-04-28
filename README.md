@@ -12,7 +12,7 @@ Built for people who follow a small set of channels and just want a chronologica
 
 - **Add channels** by `@handle`, channel URL, channel ID, or RSS feed URL
 - **Chronological feed** — newest videos first, no algorithm
-- **In-app playback** via the YouTube IFrame Player API in a WebView
+- **In-app playback** via the YouTube IFrame Player API in a WebView — autoplay on tap, with proper landscape fullscreen on enlarge
 - **Channel detail view** — drill into any channel for its uploads only
 - **Mark all watched** — globally on Home or per-channel
 - **Hide Shorts** — toggle in Settings to filter out Shorts everywhere (detected via HEAD probe at fetch time, not by `#shorts` in titles)

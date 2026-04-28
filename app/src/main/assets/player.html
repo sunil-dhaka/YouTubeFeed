@@ -27,7 +27,8 @@
         playerVars: {
           'playsinline': 1,
           'rel': 0,
-          'modestbranding': 1
+          'modestbranding': 1,
+          'autoplay': 1
         },
         events: {
           'onReady': onPlayerReady,
@@ -38,7 +39,7 @@
 
     function onPlayerReady(event) {
       if (pendingVideoId) {
-        player.cueVideoById(pendingVideoId);
+        player.loadVideoById(pendingVideoId);
       }
     }
 
@@ -48,10 +49,10 @@
       }
     }
 
-    // Called from Android
+    // Called from Android. Use loadVideoById so playback starts immediately.
     function loadVideo(videoId) {
-      if (player && player.cueVideoById) {
-        player.cueVideoById(videoId);
+      if (player && player.loadVideoById) {
+        player.loadVideoById(videoId);
       } else {
         pendingVideoId = videoId;
       }
