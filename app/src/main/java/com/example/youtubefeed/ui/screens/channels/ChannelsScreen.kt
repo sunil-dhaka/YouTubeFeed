@@ -47,6 +47,7 @@ import com.example.youtubefeed.data.entity.ChannelEntity
 @Composable
 fun ChannelsScreen(
     onAddClick: () -> Unit,
+    onChannelClick: (String) -> Unit,
     viewModel: ChannelsViewModel = viewModel(),
 ) {
     val channels by viewModel.channels.collectAsState()
@@ -87,7 +88,7 @@ fun ChannelsScreen(
                         ChannelRow(
                             channel = ch,
                             onDelete = { viewModel.delete(ch.id) },
-                            onClick = { /* future: open channel detail */ },
+                            onClick = { onChannelClick(ch.id) },
                         )
                     }
                 }

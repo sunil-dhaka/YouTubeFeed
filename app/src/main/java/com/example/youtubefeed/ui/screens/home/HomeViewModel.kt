@@ -4,12 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.youtubefeed.YouTubeFeedApp
 import com.example.youtubefeed.data.entity.VideoEntity
+import com.example.youtubefeed.data.preferences.SettingsStore
 import com.example.youtubefeed.domain.repository.FeedRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -17,6 +20,7 @@ enum class HomeFilter { All, Unwatched, Saved }
 
 class HomeViewModel(
     private val repo: FeedRepository = YouTubeFeedApp.instance.repository,
+    private val settings: SettingsStore = YouTubeFeedApp.instance.settings,
 ) : ViewModel() {
 
     private val _filter = MutableStateFlow(HomeFilter.All)
@@ -28,20 +32,22 @@ class HomeViewModel(
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
+    private val hideShorts = settings.snapshot.map { it.hideShorts }
+
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    val videos: StateFlow<List<VideoEntity>> = _filter
-        .flatMapLatest { f ->
+    val videos: StateFlow<List<VideoEntity>> = combine(_filter, hideShorts) { f, hs -> f to hs }
+        .flatMapLatest { (f, hs) ->
             when (f) {
-                HomeFilter.All -> repo.allVideos
-                HomeFilter.Unwatched -> repo.unwatchedVideos
-                HomeFilter.Saved -> repo.savedVideos
+                HomeFilter.All -> repo.allVideos(hs)
+                HomeFilter.Unwatched -> repo.unwatchedVideos(hs)
+                HomeFilter.Saved -> repo.savedVideos(hs)
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    val searchResults: StateFlow<List<VideoEntity>> = _query
-        .flatMapLatest { q -> if (q.isBlank()) repo.allVideos else repo.search(q) }
+    val searchResults: StateFlow<List<VideoEntity>> = combine(_query, hideShorts) { q, hs -> q to hs }
+        .flatMapLatest { (q, hs) -> if (q.isBlank()) repo.allVideos(hs) else repo.search(q, hs) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun setFilter(f: HomeFilter) { _filter.value = f }
@@ -53,6 +59,10 @@ class HomeViewModel(
 
     fun markWatched(videoId: String) {
         viewModelScope.launch { repo.setWatched(videoId, true) }
+    }
+
+    fun markAllWatched() {
+        viewModelScope.launch { repo.markAllWatched(null) }
     }
 
     fun refresh() {

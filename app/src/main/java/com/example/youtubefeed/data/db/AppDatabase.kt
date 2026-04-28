@@ -11,7 +11,7 @@ import com.example.youtubefeed.data.entity.VideoEntity
 
 @Database(
     entities = [ChannelEntity::class, VideoEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {

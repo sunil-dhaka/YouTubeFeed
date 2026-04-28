@@ -31,6 +31,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.youtubefeed.ui.screens.addchannel.AddChannelSheet
+import com.example.youtubefeed.ui.screens.channeldetail.ChannelDetailScreen
 import com.example.youtubefeed.ui.screens.channels.ChannelsScreen
 import com.example.youtubefeed.ui.screens.home.HomeScreen
 import com.example.youtubefeed.ui.screens.player.PlayerScreen
@@ -106,7 +107,23 @@ fun AppScaffold() {
                 })
             }
             composable(Routes.Channels) {
-                ChannelsScreen(onAddClick = { sheetOpen = true })
+                ChannelsScreen(
+                    onAddClick = { sheetOpen = true },
+                    onChannelClick = { id -> navController.navigate(Routes.channelDetail(id)) },
+                )
+            }
+            composable(
+                Routes.ChannelDetail,
+                arguments = listOf(navArgument("channelId") { type = NavType.StringType }),
+            ) { entry ->
+                val id = entry.arguments?.getString("channelId").orEmpty()
+                ChannelDetailScreen(
+                    channelId = id,
+                    onBack = { navController.popBackStack() },
+                    onVideoClick = { v ->
+                        navController.navigate(Routes.player(v.videoId, v.title, v.author))
+                    },
+                )
             }
             composable(Routes.Settings) {
                 SettingsScreen()

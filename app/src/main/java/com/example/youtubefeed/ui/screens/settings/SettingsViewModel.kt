@@ -37,4 +37,8 @@ class SettingsViewModel(
     fun setAutoMarkWatched(enabled: Boolean) {
         viewModelScope.launch { settings.setAutoMarkWatched(enabled) }
     }
+
+    fun setHideShorts(enabled: Boolean) {
+        viewModelScope.launch { settings.setHideShorts(enabled) }
+    }
 }

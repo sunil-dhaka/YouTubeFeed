@@ -13,6 +13,7 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Shortcut
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -104,6 +105,19 @@ fun SettingsScreen(
                 subtitle = "Mark videos as watched when you tap to play",
                 checked = settings.autoMarkWatched,
                 onChange = viewModel::setAutoMarkWatched,
+            )
+
+            Spacer(Modifier.height(16.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(16.dp))
+
+            SectionHeader("Content")
+            ToggleRow(
+                icon = Icons.Outlined.Shortcut,
+                title = "Hide Shorts",
+                subtitle = "Hide YouTube Shorts from feeds and channels",
+                checked = settings.hideShorts,
+                onChange = viewModel::setHideShorts,
             )
 
             Spacer(Modifier.height(32.dp))

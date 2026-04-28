@@ -19,6 +19,7 @@ data class SettingsSnapshot(
     val syncIntervalMinutes: Int = 60,
     val notifyOnNewVideos: Boolean = false,
     val autoMarkWatched: Boolean = true,
+    val hideShorts: Boolean = false,
 )
 
 class SettingsStore(private val context: Context) {
@@ -28,6 +29,7 @@ class SettingsStore(private val context: Context) {
         val SYNC = intPreferencesKey("sync_minutes")
         val NOTIFY = booleanPreferencesKey("notify")
         val AUTO_WATCHED = booleanPreferencesKey("auto_watched")
+        val HIDE_SHORTS = booleanPreferencesKey("hide_shorts")
     }
 
     val snapshot: Flow<SettingsSnapshot> = context.dataStore.data.map(::toSnapshot)
@@ -38,6 +40,7 @@ class SettingsStore(private val context: Context) {
         syncIntervalMinutes = p[Keys.SYNC] ?: 60,
         notifyOnNewVideos = p[Keys.NOTIFY] ?: false,
         autoMarkWatched = p[Keys.AUTO_WATCHED] ?: true,
+        hideShorts = p[Keys.HIDE_SHORTS] ?: false,
     )
 
     suspend fun setTheme(mode: ThemeMode) {
@@ -54,5 +57,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setAutoMarkWatched(enabled: Boolean) {
         context.dataStore.edit { it[Keys.AUTO_WATCHED] = enabled }
+    }
+
+    suspend fun setHideShorts(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.HIDE_SHORTS] = enabled }
     }
 }

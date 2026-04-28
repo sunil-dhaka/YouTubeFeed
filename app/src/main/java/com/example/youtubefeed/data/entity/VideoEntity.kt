@@ -28,4 +28,5 @@ data class VideoEntity(
     val description: String? = null,
     val watched: Boolean = false,
     val saved: Boolean = false,
+    val isShort: Boolean = false,
 )

@@ -13,8 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -52,6 +55,24 @@ fun HomeScreen(
     val list by (if (query.isBlank()) viewModel.videos else viewModel.searchResults).collectAsState()
 
     var searchOpen by remember { mutableStateOf(false) }
+    var confirmMarkAll by remember { mutableStateOf(false) }
+
+    if (confirmMarkAll) {
+        AlertDialog(
+            onDismissRequest = { confirmMarkAll = false },
+            title = { Text("Mark all videos as watched?") },
+            text = { Text("This will mark every video in your feed as watched. You can still see them under All.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.markAllWatched()
+                    confirmMarkAll = false
+                }) { Text("Mark all watched") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmMarkAll = false }) { Text("Cancel") }
+            },
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -80,6 +101,9 @@ fun HomeScreen(
                         },
                     ) {
                         Icon(Icons.Outlined.Search, contentDescription = "Search")
+                    }
+                    androidx.compose.material3.IconButton(onClick = { confirmMarkAll = true }) {
+                        Icon(Icons.Outlined.DoneAll, contentDescription = "Mark all watched")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
