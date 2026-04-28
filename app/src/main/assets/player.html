@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; height: 100%; overflow: hidden; }
+    #player { width: 100vw; height: 100vh; }
+    iframe { border: 0; }
+  </style>
+</head>
+<body>
+  <div id="player"></div>
+  <script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    var pendingVideoId = null;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '100%',
+        width: '100%',
+        playerVars: {
+          'playsinline': 1,
+          'rel': 0,
+          'modestbranding': 1
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onError': onPlayerError
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      if (pendingVideoId) {
+        player.cueVideoById(pendingVideoId);
+      }
+    }
+
+    function onPlayerError(event) {
+      if (window.AndroidBridge && AndroidBridge.onError) {
+        AndroidBridge.onError(String(event.data));
+      }
+    }
+
+    // Called from Android
+    function loadVideo(videoId) {
+      if (player && player.cueVideoById) {
+        player.cueVideoById(videoId);
+      } else {
+        pendingVideoId = videoId;
+      }
+    }
+  </script>
+</body>
+</html>

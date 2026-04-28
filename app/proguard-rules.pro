@@ -1,0 +1,5 @@
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+-keepattributes *Annotation*
+-keep class kotlin.Metadata { *; }
+-dontwarn javax.lang.model.**
