@@ -89,7 +89,7 @@ fun HomeScreen(
                     } else {
                         Text(
                             text = "YouTubeFeed",
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = MaterialTheme.typography.titleLarge,
                         )
                     }
                 },

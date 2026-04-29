@@ -58,7 +58,7 @@ fun ChannelsScreen(
                 title = {
                     Text(
                         text = "Channels",
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.titleLarge,
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
