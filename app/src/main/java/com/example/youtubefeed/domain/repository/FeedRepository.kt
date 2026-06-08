@@ -8,8 +8,11 @@ import com.example.youtubefeed.network.HttpClient
 import com.example.youtubefeed.network.ShortsProbe
 import com.example.youtubefeed.network.YouTubeFeedParser
 import com.example.youtubefeed.network.YouTubeUrlResolver
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -20,6 +23,7 @@ class FeedRepository(
     private val client: OkHttpClient = HttpClient.instance,
     private val resolver: YouTubeUrlResolver = YouTubeUrlResolver(HttpClient.instance),
     private val shortsProbe: ShortsProbe = ShortsProbe(HttpClient.instance),
+    private val backgroundScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) {
     val channels: Flow<List<ChannelEntity>> = channelDao.observeAll()
 
@@ -44,6 +48,10 @@ class FeedRepository(
         channelDao.getById(id)
     }
 
+    suspend fun existingChannels(): List<ChannelEntity> = withContext(Dispatchers.IO) {
+        channelDao.getAllOnce()
+    }
+
     suspend fun markAllWatched(channelId: String? = null): Int = withContext(Dispatchers.IO) {
         if (channelId == null) videoDao.markAllWatched()
         else videoDao.markAllWatchedForChannel(channelId)
@@ -58,23 +66,37 @@ class FeedRepository(
         val feedUrl = resolver.resolveFeedUrl(input) ?: return@withContext null
         val parsed = fetchFeed(feedUrl) ?: return@withContext null
         channelDao.upsert(parsed.channel.copy(lastFetchedAt = System.currentTimeMillis()))
-        insertWithShortsProbe(parsed.videos)
+        insertVideos(parsed.videos)
         parsed.channel
     }
 
     suspend fun refreshChannel(channel: ChannelEntity): Int = withContext(Dispatchers.IO) {
         val parsed = fetchFeed(channel.feedUrl) ?: return@withContext 0
-        val newCount = insertWithShortsProbe(parsed.videos)
+        val newCount = insertVideos(parsed.videos)
         channelDao.updateLastFetched(channel.id, System.currentTimeMillis())
         newCount
     }
 
-    private suspend fun insertWithShortsProbe(videos: List<VideoEntity>): Int {
+    /**
+     * Persists new videos immediately, then tags Shorts in the background. Probing Shorts is a
+     * network HEAD per video, so doing it inline would stall every add/refresh — and a bulk OPML
+     * import worst of all. Videos surface right away; [VideoEntity.isShort] defaults to false and
+     * is corrected a moment later, so with "Hide Shorts" on a Short may flash briefly before hiding.
+     */
+    private suspend fun insertVideos(videos: List<VideoEntity>): Int {
         if (videos.isEmpty()) return 0
-        val shortsMap = shortsProbe.probeMany(videos.map { it.videoId })
-        val tagged = videos.map { v -> v.copy(isShort = shortsMap[v.videoId] ?: false) }
-        val results = videoDao.insertNew(tagged)
-        return results.count { it != -1L }
+        val results = videoDao.insertNew(videos)
+        val newIds = videos.zip(results).filter { it.second != -1L }.map { it.first.videoId }
+        if (newIds.isNotEmpty()) backgroundScope.launch { tagShorts(newIds) }
+        return newIds.size
+    }
+
+    private suspend fun tagShorts(videoIds: List<String>) {
+        runCatching {
+            shortsProbe.probeMany(videoIds).forEach { (id, isShort) ->
+                if (isShort) videoDao.setIsShort(id, true)
+            }
+        }
     }
 
     suspend fun refreshAll(): Int = withContext(Dispatchers.IO) {

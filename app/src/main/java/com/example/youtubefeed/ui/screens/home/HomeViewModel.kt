@@ -11,8 +11,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -32,6 +34,11 @@ class HomeViewModel(
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
+    // False until the feed has emitted once, so the UI can show placeholders instead of flashing
+    // the empty state on a cold start.
+    private val _loaded = MutableStateFlow(false)
+    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+
     private val hideShorts = settings.snapshot.map { it.hideShorts }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -43,6 +50,7 @@ class HomeViewModel(
                 HomeFilter.Saved -> repo.savedVideos(hs)
             }
         }
+        .onEach { if (!_loaded.value) _loaded.value = true }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -58,7 +66,9 @@ class HomeViewModel(
     }
 
     fun markWatched(videoId: String) {
-        viewModelScope.launch { repo.setWatched(videoId, true) }
+        viewModelScope.launch {
+            if (settings.snapshot.first().autoMarkWatched) repo.setWatched(videoId, true)
+        }
     }
 
     fun markAllWatched() {

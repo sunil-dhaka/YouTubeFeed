@@ -1,5 +1,6 @@
 package com.example.youtubefeed.network
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import okhttp3.OkHttpClient
@@ -33,7 +34,7 @@ class ShortsProbe(client: OkHttpClient) {
     /** Probe many videoIds concurrently. */
     suspend fun probeMany(videoIds: List<String>): Map<String, Boolean> = coroutineScope {
         videoIds
-            .map { id -> id to async { probe(id) } }
+            .map { id -> id to async(Dispatchers.IO) { probe(id) } }
             .associate { (id, deferred) -> id to deferred.await() }
     }
 }

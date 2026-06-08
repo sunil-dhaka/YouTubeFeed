@@ -7,7 +7,8 @@ import androidx.compose.ui.graphics.Color
 private val Teal700 = Color(0xFF00696D)
 private val Teal500 = Color(0xFF00838A)
 private val Teal300 = Color(0xFF4CD9DF)
-private val TealContainerLight = Color(0xFF6FF6FB)
+// Softened from a neon cyan to a calm, pale teal — selected states and avatars should rest, not shout.
+private val TealContainerLight = Color(0xFFBEE7E8)
 private val TealContainerDark = Color(0xFF004F52)
 
 private val SecondaryLight = Color(0xFF4A6364)

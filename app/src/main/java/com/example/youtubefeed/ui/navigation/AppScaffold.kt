@@ -1,5 +1,10 @@
 package com.example.youtubefeed.ui.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -36,6 +41,7 @@ import com.example.youtubefeed.ui.screens.channels.ChannelsScreen
 import com.example.youtubefeed.ui.screens.home.HomeScreen
 import com.example.youtubefeed.ui.screens.player.PlayerScreen
 import com.example.youtubefeed.ui.screens.settings.SettingsScreen
+import com.example.youtubefeed.ui.theme.Motion
 import java.net.URLDecoder
 
 private data class NavItem(
@@ -100,6 +106,20 @@ fun AppScaffold() {
             navController = navController,
             startDestination = Routes.Home,
             modifier = Modifier.fillMaxSize().padding(padding),
+            // A quiet fade-through: the outgoing screen settles away while the next eases in.
+            enterTransition = {
+                fadeIn(tween(Motion.medium, easing = Motion.easing)) +
+                    scaleIn(initialScale = 0.97f, animationSpec = tween(Motion.medium, easing = Motion.easing))
+            },
+            exitTransition = { fadeOut(tween(Motion.quick, easing = Motion.easing)) },
+            popEnterTransition = {
+                fadeIn(tween(Motion.medium, easing = Motion.easing)) +
+                    scaleIn(initialScale = 1.03f, animationSpec = tween(Motion.medium, easing = Motion.easing))
+            },
+            popExitTransition = {
+                fadeOut(tween(Motion.quick, easing = Motion.easing)) +
+                    scaleOut(targetScale = 0.97f, animationSpec = tween(Motion.quick, easing = Motion.easing))
+            },
         ) {
             composable(Routes.Home) {
                 HomeScreen(onVideoClick = { v ->
