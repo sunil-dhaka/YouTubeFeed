@@ -122,7 +122,7 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(32.dp))
             Text(
-                text = "YouTubeFeed v0.1",
+                text = "YouTubeFeed v0.3",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
